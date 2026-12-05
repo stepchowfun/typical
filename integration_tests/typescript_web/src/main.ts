@@ -15,9 +15,8 @@ function setStatus(message: string): void {
   app.innerHTML = message;
 }
 
-setStatus('Running integration tests\u2026');
-
-window.requestAnimationFrame(() => {
+// Run every serialization case, then verify the combined output using the browser's hash API.
+async function runIntegrationTests(): Promise<void> {
   try {
     console.log('Running circular dependency integration test\u2026\n');
     runCircularDependency();
@@ -32,7 +31,7 @@ window.requestAnimationFrame(() => {
     runSchemaEvolution();
 
     console.log('\nVerifying omnifile\u2026\n');
-    verifyOmnifile();
+    await verifyOmnifile();
   } catch (e) {
     const failureParagraph = document.createElement('p');
     failureParagraph.innerHTML = 'Integration tests failed. See the console for details.';
@@ -42,4 +41,11 @@ window.requestAnimationFrame(() => {
   }
 
   setStatus('Integration tests passed.');
+}
+
+// Give the browser a frame to show progress before starting serialization.
+setStatus('Running integration tests\u2026');
+
+window.requestAnimationFrame(() => {
+  void runIntegrationTests();
 });
