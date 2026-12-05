@@ -1,6 +1,5 @@
 // oxlint-disable no-console -- Integration tests print serialized messages for diagnostics.
 import { isEqual } from 'lodash';
-import { sha256 } from 'js-sha256';
 
 // The "omnifile" records the bytes of every message serialized by the exported functions below.
 // It's used to validate that the TypeScript code generator encodes data identically to other code
@@ -52,8 +51,13 @@ export function assertRoundTrip<O>(
   assertMatch(size, serialize, deserialize, message, message);
 }
 
-export function verifyOmnifile(): void {
+// Hash the serialized bytes in the browser and compare them with the cross-language fixture.
+export async function verifyOmnifile(): Promise<void> {
   deepStrictEqual(omnifileOffset, omnifileBuffer.byteLength);
-  deepStrictEqual(sha256(omnifileBuffer), omnifileHash);
+  const digest = await globalThis.crypto.subtle.digest('SHA-256', omnifileBuffer);
+  const hash = Array.from(new Uint8Array(digest), (byte) =>
+    byte.toString(16).padStart(2, '0'),
+  ).join('');
+  deepStrictEqual(hash, omnifileHash);
   console.log('Integration tests passed.');
 }

@@ -12,16 +12,15 @@
     "serve": "npm run typical && tsc --project tsconfig.json && vp dev"
   },
   "dependencies": {
-    "js-sha256": "^1.1.0",
     "lodash": "^4.18.1"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@types/lodash": "^4.17.28",
     "typescript": "^7.0.2",
-    "vite-plus": "^1.8.0"
+    "vite-plus": "^1.9.0"
   },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@^8.3.8001"
+    "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.0"
   }
 }
