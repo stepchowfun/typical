@@ -47,5 +47,7 @@ async function runIntegrationTests(): Promise<void> {
 setStatus('Running integration tests\u2026');
 
 window.requestAnimationFrame(() => {
-  void runIntegrationTests();
+  runIntegrationTests().catch((error: unknown) => {
+    window.reportError(error);
+  });
 });
