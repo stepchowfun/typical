@@ -9,11 +9,11 @@
     "typical": "typical generate types.t --typescript-dir generated"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "typescript": "^7.0.2",
-    "vite-plus": "^1.9.0"
+    "vite-plus": "^1.10.0"
   },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.0"
+    "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.2000"
   }
 }
