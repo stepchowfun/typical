@@ -55,9 +55,7 @@ export function assertRoundTrip<O>(
 export async function verifyOmnifile(): Promise<void> {
   deepStrictEqual(omnifileOffset, omnifileBuffer.byteLength);
   const digest = await globalThis.crypto.subtle.digest('SHA-256', omnifileBuffer);
-  const hash = Array.from(new Uint8Array(digest), (byte) =>
-    byte.toString(16).padStart(2, '0'),
-  ).join('');
+  const hash = new Uint8Array(digest).toHex();
   deepStrictEqual(hash, omnifileHash);
   console.log('Integration tests passed.');
 }

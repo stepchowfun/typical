@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "target": "es2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable", "ESNext.TypedArrays"],
     "module": "esnext",
     "moduleResolution": "bundler",
     "types": ["vite-plus/client"],

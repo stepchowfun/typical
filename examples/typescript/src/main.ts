@@ -49,7 +49,7 @@ function readFromFiles(): void {
       console.log('An error occurred:', responseMessage.error);
       break;
     default:
-      return unreachable(responseMessage);
+      unreachable(responseMessage);
   }
 }
 
