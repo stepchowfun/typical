@@ -5,7 +5,7 @@ use std::{
     path::PathBuf,
 };
 
-// The name of the shared library file, without the `.ts` suffix.
+// The name of the shared library file, without the `.ts` suffix
 pub const COMMON_FILE_STEM: &str = "common";
 
 // The string to be used for each indentation level.
