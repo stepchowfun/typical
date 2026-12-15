@@ -7,7 +7,7 @@ documentation = "https://github.com/stepchowfun/typical"
 readme = "README.md"
 repository = "https://github.com/stepchowfun/typical"
 license = "MIT"
-keywords = ["serialization", "schema", "code-generation", "binary-format", "algebraic-data-types"]
+keywords = ["algebraic-data-types", "binary-format", "code-generation", "schema", "serialization"]
 
 [dependencies]
 clap = { version = "4.6.10", features = ["derive", "wrap_help"] }
