@@ -1,0 +1,52 @@
+.TH TYPICAL 1 "2026-12-21" "Typical"
+.SH NAME
+typical \- generate serialization code from schemas
+.SH SYNOPSIS
+.B typical
+.I command
+.RI [ arguments ]
+.SH DESCRIPTION
+.B typical
+generates serialization and deserialization code for algebraic data types
+defined in schema files.
+It generates Rust or TypeScript code. TypeScript output can also be
+compiled to JavaScript.
+.SH COMMANDS
+.TP
+.BI "generate " SCHEMA
+Generate code for the schema and its transitive imports.
+Use
+.B \-\-rust\-file
+to choose the Rust output file and
+.B \-\-typescript\-dir
+to choose the TypeScript output directory.
+Use
+.B \-\-list\-schemas
+to list the given schema and its transitive imports.
+.TP
+.BI "format " SCHEMA
+Format the schema and its transitive imports in place.
+Pass
+.B \-\-check
+to check their formatting without writing changes.
+.TP
+.BI "shell\-completion " SHELL
+Print completion code for Bash, Fish, Zsh, PowerShell, or Elvish.
+.TP
+.BI "help " command
+Show more information about the named command.
+.SH OPTIONS
+.TP
+.BR \-h ", " \-\-help
+Print help and exit.
+.TP
+.BR \-v ", " \-\-version
+Print the version and exit.
+.SH EXAMPLES
+Generate Rust code for a schema.
+.PP
+.B typical generate types.t \-\-rust\-file generated.rs
+.SH SEE ALSO
+.UR https://github.com/stepchowfun/typical
+Typical documentation
+.UE
