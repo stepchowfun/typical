@@ -269,7 +269,8 @@ jobs:
           'artifacts/typical-x86_64-apple-darwin' \
           'artifacts/typical-aarch64-apple-darwin' \
           'artifacts/typical-x86_64-pc-windows-msvc.exe' \
-          'artifacts/typical-aarch64-pc-windows-msvc.exe'
+          'artifacts/typical-aarch64-pc-windows-msvc.exe' \
+          'man/typical.1'
         echo "Created release v$VERSION."
     - uses: stepchowfun/toast/.github/actions/toast@main
       with:
